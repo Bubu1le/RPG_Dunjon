@@ -1,0 +1,96 @@
+#include "../include/Personnage.hpp"
+
+//---------------------------------------- Méthode Entity ------------------------------------------
+
+Entity::Entity(const std::string& _nom, int _maxHealth, int _atk): nom(_nom), vie(_maxHealth), atk(_atk) {}
+
+bool Entity::is_alive() const {
+    return vie.est_vide();
+}
+
+//---------------------------------------- Méthode Hero --------------------------------------------
+
+Heros::Heros(const std::string& _nom, int _maxHealth, int _atk): Entity(_nom, _maxHealth, _atk) {}
+
+void Heros::ramasser(std::unique_ptr<Objet> objet) {
+    sac.ajouter(std::move(objet));
+}
+
+void Heros::soigner(int quantite) {
+    vie.ajouter(quantite);
+}
+
+void Heros::utiliser(std::size_t i) {
+    auto objet = sac.supprimer(i);
+    objet->utiliser(*this);
+}
+
+void Heros::afficherSac() const {
+    sac.afficher();
+}
+
+int Heros::BonusAtk() const {
+    return atkBonus;
+}
+
+int Heros::BonusArmor() const {
+    return armorBonus;
+}
+
+//---------------------------------------- Méthode Paladin -----------------------------------------
+
+Paladin::Paladin(int _armor): Heros("Paladin", 150, 5), armor(_armor), atk_subis(0) {}
+
+void Paladin::take_damage(int amount) {
+    atk_subis++;
+    int totalArmor = armor + BonusArmor();
+    vie.retirer((amount - totalArmor));
+    if(vie.est_vide())
+        alive = false;
+}
+
+int Paladin::attack() const {
+    return atk + BonusAtk();
+}
+
+//---------------------------------------- Méthode Archer ------------------------------------------
+
+Archer::Archer(float _esquive, float _crit): Heros("Archer", 75, 12), esquive(_esquive), crit(_crit) {}
+
+void Archer::take_damage(int amount) {
+    // Fonction : L'archer à une chance d'esquiver les attaques
+    // Paramètre : amount -> quantite de degat subi
+    if(!passif(esquive))
+        vie.retirer(amount);
+    if(vie.est_vide())
+        alive = false;
+}
+
+int Archer::attack() const {
+    int n_atk = atk + BonusAtk();
+    if(!passif(crit))
+        n_atk = std::roundf(atk * 1.5);
+    return n_atk;
+}
+
+bool passif(int probabilite) {
+    if(probabilite <= 0)
+        return false;
+    if(probabilite >= 100)
+        return true;
+    return Random::entier(1, 100) <= probabilite;
+}
+
+//---------------------------------------- Méthode Magicien ----------------------------------------
+
+Magicien::Magicien(): Heros("Magicien", 60, 7), mana(150) {}
+
+void Magicien::take_damage(int amount) {
+    vie.retirer(amount);
+    if(vie.est_vide())
+        alive = false;
+}
+
+int Magicien::attack() const {
+    return atk + BonusAtk();
+}
