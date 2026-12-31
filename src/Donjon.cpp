@@ -6,6 +6,8 @@ Donjon::Donjon(const std::string& filename): lignes_(0), colonnes_(0) {
 }
 
 bool Donjon::loadDunjon(const std::string& filename) {
+    // Fonction : Lire un donjon depuis un fichier
+    // Paramètre : filename -> nomdu fichier
     std::ifstream fichier(filename);
 
     if(!fichier.is_open()) {
@@ -55,7 +57,7 @@ bool Donjon::loadDunjon(const std::string& filename) {
         objets_.emplace(p, std::move(fabriqueObjet(nom)));
     }
 
-    // PLan
+    // Lecture du plan du donjon
     if(!lireplan(donnees)) {
         throw std::runtime_error("Erreur lors du chargement du plan");
         return false;
@@ -76,6 +78,10 @@ bool Donjon::loadDunjon(const std::string& filename) {
 }
 
 bool Donjon::lireplan(const json& donnees) {
+    // Fonction : lire le plan du donjon depuis un fichier
+    // Paramètre : donnees -> fichier de donnees
+
+    // Nettoyage du vecteut afin de ne pas garder d'ancienne valeur
     plan.clear();
     try {
         // Vérification du nombre de lignes
@@ -129,6 +135,7 @@ Tiletype Donjon::symboleEn(const Position& p) const {
         case '.':
             return Tiletype::Path;
         case '!':
+        case '/':
             return Tiletype::Object;
         default:
             return Tiletype::Monster;
@@ -147,7 +154,7 @@ void Donjon::retirermonstre(const Position& p) {
     // Fonction : Supprime un monstre, ne fait rien si la position est absente
     // map contient des unique_ptr la supression de l'élèment détruit aussi le monstre
     montres_.erase(p);
-    plan[p.ligne][p.colonne] = '.';
+    changer_valeur(p, '.');
 }
 
 std::unique_ptr<Objet> Donjon::prendreObjet(const Position& p, bool placeSac) {
@@ -158,16 +165,12 @@ std::unique_ptr<Objet> Donjon::prendreObjet(const Position& p, bool placeSac) {
     plan[p.ligne][p.colonne] = '.';
     std::unique_ptr<Objet> objet = std::move(it->second);
     objets_.erase(it);
+    changer_valeur(p, '.');
     return objet;
 }
 
 void Donjon::changer_valeur(const Position& p, char symbole) {
     plan[p.ligne][p.colonne] = symbole;
-}
-
-void Donjon::afficher() const {
-    for(std::size_t j = 0; j < plan.size(); j++)
-        std::cout << plan[j] << std::endl;
 }
 
 Position Donjon::depart() const {
@@ -176,4 +179,12 @@ Position Donjon::depart() const {
 
 Position Donjon::sortie() const {
     return sortie_;
+}
+
+std::size_t Donjon::taille() const {
+    return plan.size();
+}
+
+std::string Donjon::operator[](int index) const {
+    return plan[index];
 }

@@ -35,7 +35,8 @@ class Donjon {
         void changer_valeur(const Position& p, char symbole);
         Position depart() const;
         Position sortie() const;
-        void afficher() const;
+        std::size_t taille() const;
+        std::string operator[](int index) const;
     private:
         int lignes_;
         int colonnes_;

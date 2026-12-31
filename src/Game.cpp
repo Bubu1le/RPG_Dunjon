@@ -29,6 +29,8 @@ Game::Game(const std::string& filename): donjon_(filename) {
 }
 
 Etat Game::etat() const {
+    // Fonction : Renvoie l'état de la partie en cours
+    // Paramètre : Aucun
     if(position_ == donjon_.sortie())
         return Etat::Gagnee;
     if(!heroes->is_alive())
@@ -36,7 +38,9 @@ Etat Game::etat() const {
     return Etat::EnCours;
 }
 
-void Game::avancer(Position& p, Direction& d) {
+void Game::avancer(Position& p, const Direction& d) {
+    // Fonction : Avance d'une case
+    // Paramètre : p -> position du personnage, d -> sens du personnage
     switch(d) {
         case Direction::Nord:
             p.ligne += 1;
@@ -53,7 +57,9 @@ void Game::avancer(Position& p, Direction& d) {
     }
 }
 
-void Game::deplacer(Direction d) {
+void Game::deplacer(const Direction& d) {
+    // Fonction : Déplacer le personnage sur le donjon
+    // Paramètre : d -> sens du personnage
     Position next = voisine(position_, d);
     Tiletype tile = donjon_.symboleEn(next);
 
@@ -68,8 +74,12 @@ void Game::deplacer(Direction d) {
             break;
         case Tiletype::Monster:
             std::cout << "Le personnage fait face à un monstre il entame le combat !" << std::endl;
+            combattre(d);
             break;
         case Tiletype::Object:
+            donjon_.changer_valeur(position_, '.'); // Symbole ancienne position
+            avancer(position_, d);
+            donjon_.changer_valeur(position_, '@'); // Symbole nouvelle position
             std::cout << "Le personnage vient de trouver un objet !" << std::endl;
             break;
         default:
@@ -82,6 +92,214 @@ void Game::deplacer(Direction d) {
     }
 }
 
-void Game::afficherdonjon() const {
-    donjon_.afficher();
+void Game::combattre(const Direction& d) {
+    // 1- Récupérer le monstre
+    // 2- Boucler tant que le monstre ou le héros est vivant
+    // 3- Faire attaquer chaque entités
+    Monstre* monstre;
+    int amount;
+
+    // Position du monstre devant le héro
+    Position p = voisine(position_, d);
+    monstre = donjon_.monstreEn(p);
+    if(monstre == nullptr)
+        return;
+
+    while(!heroes->is_alive() && monstre->is_alive()) {
+        // Tour du héros
+        amount = heroes->attack();
+        monstre->take_damage(amount);
+        if(!monstre->is_alive()) {
+            donjon_.retirermonstre(p);
+            monstre = nullptr;
+            break;
+        }
+
+        // Tour du monstre
+        amount = monstre->attack();
+        heroes->take_damage(amount);
+        if(!heroes->is_alive())
+            break;
+    }
+}
+
+void Game::jouer(int hauteur) {
+    Direction d = Direction::Est;
+    bool running = true;
+
+    // 
+    termios original;
+    std::cout << "\033[?125l";
+    desactiverTerminal(original);
+
+    Position p;
+    p.ligne = hauteur - 1;
+    p.colonne = 4;
+    while(running) {
+        placerCurseur(p);
+        std::cout << std::flush;
+        char key;
+        read(STDIN_FILENO, &key, 1);
+        if(key == 'x')
+            running = false;
+        else {
+            deplacer(d);
+            p.ligne = 3;
+            p.colonne = 3;
+            afficherCarte(p);
+        }
+    }
+    reactiverTerminal(original);
+    std::cout << "\033[?25h";
+    effacerConsole();
+}
+
+const std::map<char, Direction> touches = {
+    {'z', Direction::Nord},
+    {'q', Direction::Ouest},
+    {'s', Direction::Sud},
+    {'d', Direction::Est}
+};
+
+// #---------------------------------------------------------------------------------#
+// #        Fonction pour affichage en console                                       #
+// #---------------------------------------------------------------------------------#
+
+void placerCurseur(const Position& p) {
+    std::cout << "\033[" << p.ligne << ";" << p.colonne << "H";
+}
+
+void effacerConsole() {
+    std::cout << "\033[2J";
+    std::cout << "\033[H";
+}
+
+void desactiverTerminal(termios& original) {
+    tcgetattr(STDIN_FILENO, &original);
+    termios raw = original;
+    raw.c_lflag &= ~(ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw);
+}
+
+void reactiverTerminal(termios& original) {
+    tcsetattr(STDIN_FILENO, TCSAFLUSH, &original);
+}
+
+void tailleTerminal(Position& p) {
+    struct winsize size;
+    ioctl(STDOUT_FILENO, TIOCGWINSZ, &size);
+    p.ligne = size.ws_row;
+    p.colonne = size.ws_col;
+}
+
+void dessinerHorizontal(const Position& p, int taille) {
+    placerCurseur(p);
+    std::cout << "+";
+    for(int i = 1; i < taille - 1; i++)
+        std::cout << "-";
+    std::cout << "+";
+}
+
+void dessinerVertical(Position& p, int taille) {
+    for(int i = 1; i < taille - 1; i++) {
+        p.ligne++;
+        placerCurseur(p);
+        std::cout << "|";
+    }
+}
+
+void dessinerBoite(Position& p, int hauteur, int largeur) {
+    effacerConsole();
+    placerCurseur(p);
+
+    // Bord supérieur et gauche
+    dessinerHorizontal(p, largeur);
+    dessinerVertical(p, hauteur);
+
+
+    // Bord droit
+    p.ligne = 1;
+    p.colonne = largeur;
+    dessinerVertical(p, hauteur);
+
+    // Bord inférieur
+    p.ligne += hauteur - 1;
+    p.colonne -= largeur - 1;
+    dessinerHorizontal(p, largeur);
+    zoneInstruction(p, largeur);
+    zoneCommande(p, hauteur, largeur);
+}
+
+void zoneCommande(Position& p, int hauteur, int largeur) {
+    // Bord zone de commandes
+    p.ligne = hauteur - 4;
+    p.colonne = 1;
+    dessinerHorizontal(p, largeur);
+
+    // Texte
+    p.ligne = hauteur - 3;
+    p.colonne = 5;
+    placerCurseur(p);
+    std::cout << "ZONE DE COMMANDE" << RESET;
+    p.ligne += 2;
+    p.colonne -= 2;
+    placerCurseur(p);
+    std::cout << ">" << RESET;
+}
+
+void zoneInstruction(Position& p, int largeur) {
+    p.colonne = (largeur / 2) + 5;
+    p.ligne = 2;
+    placerCurseur(p);
+    std::cout << "INSTRUCTION" << RESET;
+
+    p.colonne -= 5;
+    p.ligne += 2;
+    placerCurseur(p);
+    std::cout << "z : Avancer en haut" << RESET;
+    p.ligne += 1;
+    placerCurseur(p);
+    std::cout << "s : Avancer en bas" << RESET;
+    p.ligne += 1;
+    placerCurseur(p);
+    std::cout << "q : Avancer a droite" << RESET;
+    p.ligne += 1;
+    placerCurseur(p);
+    std::cout << "d : Avancer a gauche" << RESET;
+    p.ligne += 1;
+    placerCurseur(p);
+    std::cout << "x : Quitter" << RESET;
+}
+
+void zoneMessage(int largeur, int hauteur) {
+    Position p;
+    p.ligne = 
+    p.colonne = 
+    placerCurseur(p);
+    std::cout << "NOTIFICATIONS" << RESET;
+    p.ligne = ;
+    p.colonne =;
+    placerCurseur(p);
+    std::cout << ">" << RESET;
+}
+
+void zoneCarte(Position& p, const Game& g) {
+    p.ligne = 2;
+    p.colonne = 5;
+    placerCurseur(p);
+    std::cout << "CARTE" << RESET;
+    p.ligne = 3;
+    p.colonne = 3;
+    g.afficherCarte(p);
+}
+
+void Game::afficherCarte(Position& p) const {
+    placerCurseur(p);
+    int j = 0;
+    for(std::size_t i = 0; i < donjon_.taille(); i++) {
+        p.ligne++;
+        placerCurseur(p);
+        std::cout << donjon_[j] << RESET;
+        j++;
+    }
 }

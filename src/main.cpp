@@ -10,8 +10,12 @@
 
 int main() {
     Game game("./data/level_01.json");
-    game.afficherdonjon();
-    game.deplacer(Direction::Est);
-    game.afficherdonjon();
+
+    Position p{1, 1}, taille;
+    tailleTerminal(taille);
+
+    dessinerBoite(p, taille.ligne, taille.colonne);
+    zoneCarte(p, game);
+    game.jouer(taille.ligne);
     return EXIT_SUCCESS;
 }
