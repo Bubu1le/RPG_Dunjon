@@ -64,20 +64,24 @@ void Game::deplacer(Direction d) {
     // Switch pour les différents types de cases
     switch(tile) {
         case Tiletype::Wall:
-            std::cout << "Le personnage ne peut pas avancer c'est un mûr !";
+            std::cout << "Le personnage ne peut pas avancer c'est un mur !" << std::endl;
             break;
         case Tiletype::Monster:
-            std::cout << "Le personnage fait face à un monstre il entame le combat !";
+            std::cout << "Le personnage fait face à un monstre il entame le combat !" << std::endl;
             break;
         case Tiletype::Object:
-            std::cout << "Le personnage vient de trouver un objet !";
+            std::cout << "Le personnage vient de trouver un objet !" << std::endl;
             break;
         default:
-            avancer(position_, d);
             donjon_.changer_valeur(position_, '.'); // Symbole ancienne position
-            donjon_.changer_valeur(next, '@'); // Symbole nouvelle position
+            avancer(position_, d);
+            donjon_.changer_valeur(position_, '@'); // Symbole nouvelle position
             position_ = next; // Changement de positon
-            std::cout << "Le personnage a avancé";
+            std::cout << "Le personnage a avancé" << std::endl;
             break;
     }
+}
+
+void Game::afficherdonjon() const {
+    donjon_.afficher();
 }

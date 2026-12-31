@@ -20,6 +20,7 @@ class Game {
         Etat etat() const;
         void deplacer(Direction d);
         void avancer(Position& p, Direction& d);
+        void afficherdonjon() const;
     private:
         Donjon donjon_;
         Position position_;

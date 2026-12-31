@@ -5,7 +5,7 @@
 Entity::Entity(const std::string& _nom, int _maxHealth, int _atk): nom(_nom), vie(_maxHealth), atk(_atk) {}
 
 bool Entity::is_alive() const {
-    return vie.est_vide();
+    return !vie.est_vide();
 }
 
 //---------------------------------------- Méthode Hero --------------------------------------------
