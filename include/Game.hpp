@@ -18,6 +18,8 @@ class Game {
     public:
         Game(const std::string& filename);
         Etat etat() const;
+        void deplacer(Direction d);
+        void avancer(Position& p, Direction& d);
     private:
         Donjon donjon_;
         Position position_;

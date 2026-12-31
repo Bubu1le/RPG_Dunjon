@@ -15,15 +15,24 @@
 
 using json = nlohmann::json;
 
+enum class  Tiletype {
+    Wall,
+    Monster,
+    Object,
+    Path,
+    Heroe
+};
+
 class Donjon {
     public:
         explicit Donjon(const std::string& filename);
         bool loadDunjon(const std::string& filename);
         bool lireplan(const json& donnees);
         Monstre* monstreEn(const Position& p) const;
-        //char symboleEn(const Position& p) const;
+        Tiletype symboleEn(const Position& p) const;
         void retirermonstre(const Position& p);
         std::unique_ptr<Objet> prendreObjet(const Position& p, bool placeSac);
+        void changer_valeur(const Position& p, char symbole);
         Position depart() const;
         Position sortie() const;
         void afficher() const;

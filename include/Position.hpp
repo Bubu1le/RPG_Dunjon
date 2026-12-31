@@ -8,7 +8,7 @@ struct Position {
     int colonne;
 };
 
-enum class Direction {Nord, Sud, Est, Ouest};
+enum class Direction {Nord, Sud, Ouest, Est};
 
 bool operator==(const Position& a, const Position& b);
 

@@ -1,9 +1,8 @@
 #include "../include/Game.hpp"
 
-Game::Game(const std::string& filename) {
+Game::Game(const std::string& filename): donjon_(filename) {
     int choix;
-    donjon_(filename);
-    position_ = donjon.depart();
+    position_ = donjon_.depart();
 
     std::cout << "Choisissez votre héro : " << std::endl;
     std::cout << "1- Paladin" << std::endl;
@@ -12,6 +11,7 @@ Game::Game(const std::string& filename) {
 
     std::cin >> choix;
     
+    // Permet de choisir et d'initialiser le bon héros
     switch(choix) {
         case 1:
             heroes = std::make_unique<Paladin>(10);
@@ -29,9 +29,55 @@ Game::Game(const std::string& filename) {
 }
 
 Etat Game::etat() const {
-    if(position_ == donjon.sortie())
+    if(position_ == donjon_.sortie())
         return Etat::Gagnee;
-    if(!heroes.is_alive())
+    if(!heroes->is_alive())
         return Etat::Perdue;
     return Etat::EnCours;
+}
+
+void Game::avancer(Position& p, Direction& d) {
+    switch(d) {
+        case Direction::Nord:
+            p.ligne += 1;
+            break;
+        case Direction::Sud:
+            p.ligne -= 1;
+            break;
+        case Direction::Ouest:
+            p.colonne -= 1;
+            break;
+        case Direction::Est:
+            p.colonne += 1;
+            break;
+    }
+}
+
+void Game::deplacer(Direction d) {
+    Position next = voisine(position_, d);
+    Tiletype tile = donjon_.symboleEn(next);
+
+    // Teste de l'état de la partie
+    if(etat() == Etat::Gagnee || etat() == Etat::Perdue)
+        throw std::logic_error("La partie est terminé !");
+
+    // Switch pour les différents types de cases
+    switch(tile) {
+        case Tiletype::Wall:
+            std::cout << "Le personnage ne peut pas avancer c'est un mûr !";
+            break;
+        case Tiletype::Monster:
+            std::cout << "Le personnage fait face à un monstre il entame le combat !";
+            break;
+        case Tiletype::Object:
+            std::cout << "Le personnage vient de trouver un objet !";
+            break;
+        default:
+            avancer(position_, d);
+            donjon_.changer_valeur(position_, '.'); // Symbole ancienne position
+            donjon_.changer_valeur(next, '@'); // Symbole nouvelle position
+            position_ = next; // Changement de positon
+            std::cout << "Le personnage a avancé";
+            break;
+    }
 }

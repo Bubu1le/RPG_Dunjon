@@ -118,10 +118,22 @@ std::unique_ptr<Objet> fabriqueObjet(const std::string& type) {
         return std::make_unique<HealPotion>();
     throw std::invalid_argument("Type d'objet inconnu" + type);
 }
-/*
-char Donjon::symboleEn(const Position& p) const {
 
-}*/
+Tiletype Donjon::symboleEn(const Position& p) const {
+    char symbole = plan[p.ligne][p.colonne];
+    switch(symbole) {
+        case '@':
+            return Tiletype::Heroe;
+        case '#':
+            return Tiletype::Wall;
+        case '.':
+            return Tiletype::Path;
+        case '!':
+            return Tiletype::Object;
+        default:
+            return Tiletype::Monster;
+    }
+}
 
 Monstre* Donjon::monstreEn(const Position& p) const {
     // .get() ne transfère pas la propriété et ne libère pas l'objet
@@ -147,6 +159,10 @@ std::unique_ptr<Objet> Donjon::prendreObjet(const Position& p, bool placeSac) {
     std::unique_ptr<Objet> objet = std::move(it->second);
     objets_.erase(it);
     return objet;
+}
+
+void Donjon::changer_valeur(const Position& p, char symbole) {
+    plan[p.ligne][p.colonne] = symbole;
 }
 
 void Donjon::afficher() const {
