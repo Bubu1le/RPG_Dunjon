@@ -57,7 +57,7 @@ void Game::avancer(Position& p, const Direction& d) {
     }
 }
 
-void Game::deplacer(const Direction& d) {
+std::string Game::deplacer(const Direction& d) {
     // Fonction : Déplacer le personnage sur le donjon
     // Paramètre : d -> sens du personnage
     Position next = voisine(position_, d);
@@ -70,25 +70,21 @@ void Game::deplacer(const Direction& d) {
     // Switch pour les différents types de cases
     switch(tile) {
         case Tiletype::Wall:
-            std::cout << "Le personnage ne peut pas avancer c'est un mur !" << std::endl;
-            break;
+            return "Le personnage ne peut pas avancer c'est un mur !";
         case Tiletype::Monster:
-            std::cout << "Le personnage fait face à un monstre il entame le combat !" << std::endl;
             combattre(d);
-            break;
+            return "Le personnage fait face à un monstre il entame le combat !";
         case Tiletype::Object:
             donjon_.changer_valeur(position_, '.'); // Symbole ancienne position
             avancer(position_, d);
             donjon_.changer_valeur(position_, '@'); // Symbole nouvelle position
-            std::cout << "Le personnage vient de trouver un objet !" << std::endl;
-            break;
+            return "Le personnage vient de trouver un objet !";
         default:
             donjon_.changer_valeur(position_, '.'); // Symbole ancienne position
             avancer(position_, d);
             donjon_.changer_valeur(position_, '@'); // Symbole nouvelle position
             position_ = next; // Changement de positon
-            std::cout << "Le personnage a avancé" << std::endl;
-            break;
+            return "Le personnage a avancé";
     }
 }
 
@@ -125,6 +121,7 @@ void Game::combattre(const Direction& d) {
 
 void Game::jouer(int hauteur) {
     Direction d = Direction::Est;
+    std::string message;
     bool running = true;
 
     // 
@@ -143,9 +140,10 @@ void Game::jouer(int hauteur) {
         if(key == 'x')
             running = false;
         else {
-            deplacer(d);
+            message = deplacer(d);
             p.ligne = 3;
             p.colonne = 3;
+            afficherMessage(message, hauteur);
             afficherCarte(p);
         }
     }
@@ -227,6 +225,7 @@ void dessinerBoite(Position& p, int hauteur, int largeur) {
     p.colonne -= largeur - 1;
     dessinerHorizontal(p, largeur);
     zoneInstruction(p, largeur);
+    zoneMessage(hauteur, largeur);
     zoneCommande(p, hauteur, largeur);
 }
 
@@ -271,16 +270,36 @@ void zoneInstruction(Position& p, int largeur) {
     std::cout << "x : Quitter" << RESET;
 }
 
-void zoneMessage(int largeur, int hauteur) {
+void zoneMessage(int hauteur, int largeur) {
+    // Bord de zone
     Position p;
-    p.ligne = 
-    p.colonne = 
+    p.ligne = hauteur - 8;
+    p.colonne = 1;
+    dessinerHorizontal(p, largeur);
+
+    // Texte
+    p.ligne += 1;
+    p.colonne = 5;
     placerCurseur(p);
     std::cout << "NOTIFICATIONS" << RESET;
-    p.ligne = ;
-    p.colonne =;
+    p.ligne += 2;
+    p.colonne -= 2;
     placerCurseur(p);
     std::cout << ">" << RESET;
+}
+
+void afficherMessage(std::string& message, int hauteur) {
+    Position p;
+    // Nettoyage de la zone
+    p.ligne = hauteur - 5;
+    p.colonne = 4;
+    placerCurseur(p);
+    std::cout << std::string(75, ' ');
+
+    // Ecriture du message
+    p.colonne = 4;
+    placerCurseur(p);
+    std::cout << message << std::flush;
 }
 
 void zoneCarte(Position& p, const Game& g) {

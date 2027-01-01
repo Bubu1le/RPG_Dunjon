@@ -34,7 +34,7 @@ class Game {
     public:
         Game(const std::string& filename);
         Etat etat() const;
-        void deplacer(const Direction& d);
+        std::string deplacer(const Direction& d);
         void avancer(Position& p, const Direction& d);
         void combattre(const Direction& d);
         void jouer(int hauteur);
@@ -68,6 +68,10 @@ void dessinerBoite(Position& p, int hauteur, int largeur);
 void zoneCommande(Position& p, int hauteur, int largeur);
 
 void zoneInstruction(Position& p, int largeur);
+
+void zoneMessage(int hauteur, int largeur);
+
+void afficherMessage(std::string& message, int hauteur);
 
 void zoneCarte(Position& p, const Game& g);
 
