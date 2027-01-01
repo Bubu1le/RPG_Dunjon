@@ -29,7 +29,7 @@ int Gobelin::attack() const {
 Skeleton::Skeleton(int _armor): Monstre("Skeleton", 75, 5), armor(_armor) {}
 
 void Skeleton::take_damage(int amount) {
-    vie.retirer((amount - armor));
+    vie.retirer(std::max(1, amount - armor));
     if(vie.est_vide())
         alive = false;
 }
