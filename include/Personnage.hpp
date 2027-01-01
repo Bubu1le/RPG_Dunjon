@@ -36,6 +36,7 @@ class Heros : public Entity {
         int BonusArmor() const;
         bool est_plein() const;
         bool est_vide() const;
+        const Inventaire<std::unique_ptr<Objet>, 5>& inventaire() const;
     private:
         Inventaire<std::unique_ptr<Objet>, 5> sac;
         int atkBonus = 0;

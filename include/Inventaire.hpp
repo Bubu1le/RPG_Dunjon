@@ -1,6 +1,7 @@
 #ifndef INVENTAIRE_HPP
 #define INVENTAIRE_HPP
 
+#include<string>
 #include<vector>
 #include<utility>
 #include<memory>
@@ -15,7 +16,7 @@ class Inventaire {
         void ajouter(T _element);
         T supprimer(std::size_t i);
         const T& at(std::size_t i) const;
-        void afficher() const;
+        std::string afficher(std::size_t i) const;
         bool est_plein() const;
         std::size_t index(const std::string& nom) const;
         int taille_() const {return capacite; };
@@ -53,16 +54,9 @@ const T& Inventaire<T, taille>::at(std::size_t i) const {
 }
 
 template<typename T, int taille>
-void Inventaire<T, taille>::afficher() const {
-    std::cout << "Total d'objet : " << capacite << std::endl;
-    for(const auto& objet : element)
-        std::cout << "Nom : " << objet->nom() << std::endl;
-}
-/*
-template<typename T, int taille>
-std::string Inventaire<T, taille>::afficher(std::size_t) const {
+std::string Inventaire<T, taille>::afficher(std::size_t i) const {
     return element[i]->nom();
-}*/
+}
 
 template<typename T, int taille>
 bool Inventaire<T, taille>::est_plein() const {

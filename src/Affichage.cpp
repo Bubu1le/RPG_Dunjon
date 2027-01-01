@@ -119,6 +119,13 @@ void Affichage::zoneInstruction(Position& p, int largeur) {
     std::cout << "x : Quitter" << RESET;
 }
 
+void Affichage::zoneInventaire(Position& p, const Inventaire<std::unique_ptr<Objet>, 5>& inventaire, int largeur) {
+    p.colonne = (largeur / 2) + 5;
+    p.ligne = 9;
+    placerCurseur(p);
+    afficherInventaire(inventaire, largeur);
+}
+
 void Affichage::zoneMessage(int hauteur, int largeur) {
     // Bord de zone
     Position p;
@@ -177,6 +184,25 @@ void Affichage::afficherMessage(const std::string& message, int hauteur) const {
     std::cout << message << std::flush;
 }
 
-void Affichage::afficherIventaire(Position& p) const {
-    
+void Affichage::afficherInventaire(const Inventaire<std::unique_ptr<Objet>, 5>& inventaire, int largeur) const {
+    Position p;
+    p.ligne = 9;
+    p.colonne = (largeur / 2);
+    // Effacer l'ancien inventaire
+    for(int i = 0; i < 5; i++) {
+        p.ligne += 1;
+        p.colonne = (largeur / 2);
+        placerCurseur(p);
+        std::cout << std::string(20, ' ');
+    }
+
+    // Afficher le nouveau
+    p.ligne = 9;
+    p.colonne = (largeur / 2);
+    std::size_t size = static_cast<std::size_t>(inventaire.taille_());
+    for(std::size_t i = 0; i < size; i++) {
+        p.ligne += 1;
+        placerCurseur(p);
+        std::cout << (i + 1) << " : " << inventaire.afficher(i) << RESET;
+    }
 }

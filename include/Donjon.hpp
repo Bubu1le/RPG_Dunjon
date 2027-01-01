@@ -16,11 +16,10 @@
 using json = nlohmann::json;
 
 enum class  Tiletype {
-    Wall,
-    Monster,
-    Object,
-    Path,
-    Heroe
+    WALL,
+    MONSTER,
+    OBJECT,
+    PATH,
 };
 
 class Donjon {

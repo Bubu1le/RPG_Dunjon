@@ -50,11 +50,11 @@ std::string Game::deplacer(const Direction& d) {
 
     // Switch pour les différents types de cases
     switch(tile) {
-        case Tiletype::Wall:
+        case Tiletype::WALL:
             return "Le personnage ne peut pas avancer c'est un mur !";
-        case Tiletype::Monster:
+        case Tiletype::MONSTER:
             return "Le personnage fait face à un monstre il entame le combat !";
-        case Tiletype::Object:
+        case Tiletype::OBJECT:
             position_ = next;
             return "Le personnage vient de trouver un objet !";
         default:
@@ -95,7 +95,7 @@ std::string Game::combattre(const Direction& d) {
     return "Le combat est terminée !";
 }
 
-void Game::jouerTerminal(int hauteur) {
+void Game::jouerTerminal(int hauteur, int largeur) {
     Direction d = Direction::Est;
     std::string message;
     bool running = true;
@@ -122,6 +122,7 @@ void Game::jouerTerminal(int hauteur) {
             } else {
                 heroes->utiliser(static_cast<std::size_t>(key - 49));
                 message = "Le héro à utiliser un objet !";
+                affichage_.afficherInventaire(heroes->inventaire(), largeur);
             }
             affichage_.afficherMessage(message, hauteur);
         } else {
@@ -130,12 +131,13 @@ void Game::jouerTerminal(int hauteur) {
             if(it != touches.end()) {
                 d = it->second;
                 Position next = voisine(position_, d);
-                if(donjon_.symboleEn(next) == Tiletype::Monster)
+                if(donjon_.symboleEn(next) == Tiletype::MONSTER)
                     message = combattre(d);
-                else if(donjon_.symboleEn(next) == Tiletype::Object) {
+                else if(donjon_.symboleEn(next) == Tiletype::OBJECT) {
                     heroes->ramasser(donjon_.prendreObjet(next, heroes->est_plein()));
                     message = "Le personnage à trouver un objet !";
                     affichage_.afficherMessage(message, hauteur);
+                    affichage_.afficherInventaire(heroes->inventaire(), largeur);
                 } else
                     message = deplacer(d);
             }

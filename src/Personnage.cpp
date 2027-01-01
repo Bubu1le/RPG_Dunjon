@@ -51,6 +51,10 @@ bool Heros::est_vide() const {
     return sac.taille_() == 0;
 }
 
+const Inventaire<std::unique_ptr<Objet>, 5>& Heros::inventaire() const {
+    return sac;
+}
+
 // #-----------------------------------------------------------------------------------------------#
 // #                    Méthode Paladin                                                            #
 // #-----------------------------------------------------------------------------------------------#

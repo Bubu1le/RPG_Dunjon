@@ -128,17 +128,15 @@ std::unique_ptr<Objet> fabriqueObjet(const std::string& type) {
 Tiletype Donjon::symboleEn(const Position& p) const {
     char symbole = plan[p.ligne][p.colonne];
     switch(symbole) {
-        case '@':
-            return Tiletype::Heroe;
         case '#':
-            return Tiletype::Wall;
+            return Tiletype::WALL;
         case '.':
-            return Tiletype::Path;
+            return Tiletype::PATH;
         case '!':
         case '/':
-            return Tiletype::Object;
+            return Tiletype::OBJECT;
         default:
-            return Tiletype::Monster;
+            return Tiletype::MONSTER;
     }
 }
 

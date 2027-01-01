@@ -30,7 +30,7 @@ class Game {
         Etat etat() const;
         std::string deplacer(const Direction& d);
         std::string combattre(const Direction& d);
-        void jouerTerminal(int hauteur);
+        void jouerTerminal(int hauteur, int largeur);
         const Donjon& donjon() const;
         const Position& position() const;
     private:

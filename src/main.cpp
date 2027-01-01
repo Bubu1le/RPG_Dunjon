@@ -23,6 +23,6 @@ int main() {/*
 
     affichage.dessinerBoite(p, taille.ligne, taille.colonne);
     affichage.zoneCarte(p, game.donjon(), game.position());
-    game.jouerTerminal(taille.ligne);
+    game.jouerTerminal(taille.ligne, taille.colonne);
     return EXIT_SUCCESS;
 }
