@@ -119,6 +119,8 @@ void Game::jouerTerminal(int hauteur, int largeur) {
         read(STDIN_FILENO, &key, 1);
         if(key == 'x')
             running = false;
+
+        // le caractère lu correspond à un objet
         else if(key >= '1' && key <= '5') {
             if(heroes->est_vide()) {
                 message = "L'inventaire est vide Impossible d'utiliser un objet.";
@@ -128,19 +130,27 @@ void Game::jouerTerminal(int hauteur, int largeur) {
                 affichage_.afficherInventaire(heroes->inventaire(), largeur);
             }
             affichage_.afficherMessage(message, hauteur);
+
+        // Le caractère lu correspond à un déplacement
         } else {
             // Vérification que la touche correspond à une direction
             auto it = touches.find(key);
             if(it != touches.end()) {
                 d = it->second;
                 Position next = voisine(position_, d);
+
+                // Prochain symbole est un monstre
                 if(donjon_.symboleEn(next) == Tiletype::MONSTER)
                     message = combattre(d);
+
+                // Prochain symbole est un objet 
                 else if(donjon_.symboleEn(next) == Tiletype::OBJECT) {
                     heroes->ramasser(donjon_.prendreObjet(next, heroes->est_plein()));
                     message = "Le personnage à trouver un objet !";
                     affichage_.afficherMessage(message, hauteur);
                     affichage_.afficherInventaire(heroes->inventaire(), largeur);
+
+                // Prochain symbole est un chemin
                 } else
                     message = deplacer(d);
             }
