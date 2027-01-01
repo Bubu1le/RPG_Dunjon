@@ -3,6 +3,7 @@
 ![C++](https://img.shields.io/badge/C++-17-blue?logo=cplusplus)
 ![Platform](https://img.shields.io/badge/Platform-Linux-orange?logo=linux)
 ![Build](https://img.shields.io/badge/Build-Make-green?logo=gnu)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ## Présentation
 
@@ -36,7 +37,7 @@ Différents types de personnage.
 
 Le joueur doit progresser dans le donjon en affrontant les différents ennemis et en utilisant les différentes ressources à sa disposition.
 
-### Commandes
+### Commandes
 
 | Touche | Action |
 |:---:|---|
@@ -175,3 +176,9 @@ MiniDungeonRPG/
 - Nouveaux objets + héros
 - Nouveaux niveaux
 - Possibilité de choisir une difficulté
+
+# Auteur
+
+Projet développé par Bubu1le.
+
+Merci d'avoir consulté Mini dungeon RPG.
