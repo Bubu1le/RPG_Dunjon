@@ -58,6 +58,11 @@ void Inventaire<T, taille>::afficher() const {
     for(const auto& objet : element)
         std::cout << "Nom : " << objet->nom() << std::endl;
 }
+/*
+template<typename T, int taille>
+std::string Inventaire<T, taille>::afficher(std::size_t) const {
+    return element[i]->nom();
+}*/
 
 template<typename T, int taille>
 bool Inventaire<T, taille>::est_plein() const {

@@ -116,7 +116,15 @@ void Game::jouerTerminal(int hauteur) {
         read(STDIN_FILENO, &key, 1);
         if(key == 'x')
             running = false;
-        else {
+        else if(key >= '1' && key <= '5') {
+            if(heroes->est_vide()) {
+                message = "L'inventaire est vide Impossible d'utiliser un objet.";
+            } else {
+                heroes->utiliser(static_cast<std::size_t>(key - 49));
+                message = "Le héro à utiliser un objet !";
+            }
+            affichage_.afficherMessage(message, hauteur);
+        } else {
             // Vérification que la touche correspond à une direction
             auto it = touches.find(key);
             if(it != touches.end()) {

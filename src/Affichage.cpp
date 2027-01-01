@@ -176,3 +176,7 @@ void Affichage::afficherMessage(const std::string& message, int hauteur) const {
     placerCurseur(p);
     std::cout << message << std::flush;
 }
+
+void Affichage::afficherIventaire(Position& p) const {
+    
+}

@@ -28,6 +28,7 @@ class Affichage {
         // Affichage information
         void afficherMessage(const std::string& message, int hauteur) const;
         void afficherCarte(Position& p, const Donjon& donjon, const Position& positon) const;
+        void afficherIventaire(Position& p) const;
 
         // Zone d'affichage
         void zoneCommande(Position& p, int hauteur, int largeur);
