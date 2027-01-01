@@ -148,13 +148,16 @@ void Game::jouerTerminal(int hauteur, int largeur) {
             p.colonne = 3;
             affichage_.afficherMessage(message, hauteur);
             affichage_.afficherCarte(p, donjon_, position_);
-            if(etat() == Etat::Perdue) {
+            if(etat() == Etat::Perdue || etat() == Etat::Gagnee) {
                 key = '\0';
-                message = "VOUS ETES MORT ! Appuyez sur x pour quitter.";
+                if(etat() == Etat::Perdue)
+                    message = "VOUS ETES MORT ! Appuyez sur x pour quitter.";
+                else
+                    message = "VOUS AVEZ GAGNEE ! Appuyez sur x pour quitter.";
                 affichage_.afficherMessage(message, hauteur);
-                p.ligne = hauteur - 2;
-                p.colonne = 3;
                 do {
+                    p.ligne = hauteur - 1;
+                    p.colonne = 4;
                     affichage_.placerCurseur(p);
                     read(STDIN_FILENO, &key, 1);
                 } while(key != 'x');
