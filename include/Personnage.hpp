@@ -30,7 +30,6 @@ class Heros : public Entity {
         Heros(const std::string& _nom, int _maxHealth, int _atk);
         void ramasser(std::unique_ptr<Objet> objet);
         void utiliser(std::size_t i);
-        void afficherSac() const;
         void soigner(int quantite);
         int BonusAtk() const;
         int BonusArmor() const;
@@ -39,8 +38,8 @@ class Heros : public Entity {
         const Inventaire<std::unique_ptr<Objet>, 5>& inventaire() const;
     private:
         Inventaire<std::unique_ptr<Objet>, 5> sac;
-        int atkBonus = 0;
-        int armorBonus = 0;
+        int atkBonus;
+        int armorBonus;
 };
 
 class Paladin : public Heros {

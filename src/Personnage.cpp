@@ -14,7 +14,7 @@ bool Entity::is_alive() const {
 // #                    Méthode Heros                                                              #
 // #-----------------------------------------------------------------------------------------------#
 
-Heros::Heros(const std::string& _nom, int _maxHealth, int _atk): Entity(_nom, _maxHealth, _atk) {}
+Heros::Heros(const std::string& _nom, int _maxHealth, int _atk): Entity(_nom, _maxHealth, _atk), atkBonus(0), armorBonus(0) {}
 
 void Heros::ramasser(std::unique_ptr<Objet> objet) {
     if(objet == nullptr)
@@ -29,10 +29,6 @@ void Heros::soigner(int quantite) {
 void Heros::utiliser(std::size_t i) {
     auto objet = sac.supprimer(i);
     objet->utiliser(*this);
-}
-
-void Heros::afficherSac() const {
-    sac.afficher();
 }
 
 int Heros::BonusAtk() const {
@@ -64,7 +60,7 @@ Paladin::Paladin(int _armor): Heros("Paladin", 150, 5), armor(_armor), atk_subis
 void Paladin::take_damage(int amount) {
     atk_subis++;
     int totalArmor = armor + BonusArmor();
-    vie.retirer((amount - totalArmor));
+    vie.retirer(std::max(1, (amount - totalArmor)));
     if(vie.est_vide())
         alive = false;
 }

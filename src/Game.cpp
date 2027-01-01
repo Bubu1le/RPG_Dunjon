@@ -50,6 +50,9 @@ std::string Game::deplacer(const Direction& d) {
 
     // Switch pour les différents types de cases
     switch(tile) {
+        case Tiletype::EXIT:
+            position_ = next;
+            return "Le personnage a atteint la sortie !";
         case Tiletype::WALL:
             return "Le personnage ne peut pas avancer c'est un mur !";
         case Tiletype::MONSTER:

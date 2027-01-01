@@ -20,6 +20,7 @@ enum class  Tiletype {
     MONSTER,
     OBJECT,
     PATH,
+    EXIT,
 };
 
 class Donjon {
