@@ -155,10 +155,11 @@ void Game::jouerTerminal(int hauteur, int largeur) {
                 else
                     message = "VOUS AVEZ GAGNEE ! Appuyez sur x pour quitter.";
                 affichage_.afficherMessage(message, hauteur);
+                p.ligne = hauteur - 1;
+                p.colonne = 4;
+                affichage_.placerCurseur(p);
+                std::cout << std::flush;
                 do {
-                    p.ligne = hauteur - 1;
-                    p.colonne = 4;
-                    affichage_.placerCurseur(p);
                     read(STDIN_FILENO, &key, 1);
                 } while(key != 'x');
                 running = false;
