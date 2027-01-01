@@ -17,6 +17,8 @@ bool Entity::is_alive() const {
 Heros::Heros(const std::string& _nom, int _maxHealth, int _atk): Entity(_nom, _maxHealth, _atk) {}
 
 void Heros::ramasser(std::unique_ptr<Objet> objet) {
+    if(objet == nullptr)
+        return;
     sac.ajouter(std::move(objet));
 }
 
@@ -39,6 +41,10 @@ int Heros::BonusAtk() const {
 
 int Heros::BonusArmor() const {
     return armorBonus;
+}
+
+bool Heros::est_plein() const {
+    return sac.est_plein();
 }
 
 // #-----------------------------------------------------------------------------------------------#

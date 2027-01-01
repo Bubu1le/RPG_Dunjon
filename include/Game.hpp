@@ -42,7 +42,6 @@ class Game {
         Game(const std::string& filename);
         Etat etat() const;
         std::string deplacer(const Direction& d);
-        void avancer(Position& p, const Direction& d);
         std::string combattre(const Direction& d);
         void jouer(int hauteur);
         void afficherCarte(Position& p) const;

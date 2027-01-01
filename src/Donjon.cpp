@@ -160,9 +160,8 @@ void Donjon::retirermonstre(const Position& p) {
 std::unique_ptr<Objet> Donjon::prendreObjet(const Position& p, bool placeSac) {
     // Paramètre : p -> position de l'objet, placeSac -> indique si il reste de la place dans le sac
     auto it = objets_.find(p);
-    if(it == objets_.end() || !placeSac)
+    if(it == objets_.end() || placeSac)
         return nullptr;
-    plan[p.ligne][p.colonne] = '.';
     std::unique_ptr<Objet> objet = std::move(it->second);
     objets_.erase(it);
     changer_valeur(p, '.');

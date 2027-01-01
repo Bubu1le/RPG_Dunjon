@@ -38,25 +38,6 @@ Etat Game::etat() const {
     return Etat::EnCours;
 }
 
-void Game::avancer(Position& p, const Direction& d) {
-    // Fonction : Avance d'une case
-    // Paramètre : p -> position du personnage, d -> sens du personnage
-    switch(d) {
-        case Direction::Nord:
-            p.ligne -= 1;
-            break;
-        case Direction::Sud:
-            p.ligne += 1;
-            break;
-        case Direction::Ouest:
-            p.colonne -= 1;
-            break;
-        case Direction::Est:
-            p.colonne += 1;
-            break;
-    }
-}
-
 std::string Game::deplacer(const Direction& d) {
     // Fonction : Déplacer le personnage sur le donjon
     // Paramètre : d -> sens du personnage
@@ -74,14 +55,9 @@ std::string Game::deplacer(const Direction& d) {
         case Tiletype::Monster:
             return "Le personnage fait face à un monstre il entame le combat !";
         case Tiletype::Object:
-            donjon_.changer_valeur(position_, '.'); // Symbole ancienne position
-            avancer(position_, d);
-            donjon_.changer_valeur(position_, '@'); // Symbole nouvelle position
+            position_ = next;
             return "Le personnage vient de trouver un objet !";
         default:
-            donjon_.changer_valeur(position_, '.'); // Symbole ancienne position
-            avancer(position_, d);
-            donjon_.changer_valeur(position_, '@'); // Symbole nouvelle position
             position_ = next; // Changement de positon
             return "Le personnage a avancé";
     }
@@ -146,6 +122,8 @@ void Game::jouer(int hauteur) {
                 Position next = voisine(position_, d);
                 if(donjon_.symboleEn(next) == Tiletype::Monster)
                     message = combattre(d);
+                else if(donjon_.symboleEn(next) == Tiletype::Object)
+                    heroes->ramasser(donjon_.prendreObjet(next, heroes->est_plein()));
                 else
                     message = deplacer(d);
             }
@@ -317,11 +295,12 @@ void zoneCarte(Position& p, const Game& g) {
 
 void Game::afficherCarte(Position& p) const {
     placerCurseur(p);
-    int j = 0;
     for(std::size_t i = 0; i < donjon_.taille(); i++) {
+        std::string ligne = donjon_[i];
+        if(position_.ligne == static_cast<int>(i))
+            ligne[position_.colonne] = '@';
         p.ligne++;
         placerCurseur(p);
-        std::cout << donjon_[j] << RESET;
-        j++;
+        std::cout << ligne << RESET;
     }
 }
