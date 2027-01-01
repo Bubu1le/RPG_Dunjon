@@ -11,18 +11,18 @@ Tel que l'encapsulation, l'héritage, le polymorphisme, les templates et l'utili
 
 ## Fonctionnalités
 
-Le jeu propose les fonctionnalités suivantes:
+### Le jeu propose les fonctionnalités suivantes:
 
 Combats contre différents monstres.
 Système d'objets et d'équipements.
 Gestion de l'inventaire.
 Différents types de personnage.
 
-Comment jouer ?
+### Comment jouer ?
 
 Le joueur doit progresser dans le donjon en affrontant les différents ennemis et en utilisant les différentes ressources à sa disposition.
 
-Commandes
+### Commandes
 Touche  Action
 z        Se déplacer vers le haut
 q        Se déplacer vers la gauche
@@ -37,20 +37,57 @@ Git - Gestion des versions
 Github - Hébergement du projet
 Visual Studio Code - Envrionnement de dévelloppement
 
+## Prérequis
+Pour compiler et exécuter le projet, il est nécessaire de disposer d'un environnement Linux (Ubuntu recommandée) à jour.
+
+Les outils suivants sont nécessaires:
+- Ubuntu: système d'exploitation à jour.
+- GGC ou Clang: compilateur C++ compatible avec la norme c++17 minimum.
+- Make: outil permettant d'automatiser la compilation du projet.
+- Git: outil de gestion de versions permettant de récupérer le projet.
+- nlohmann-json: bibliothèque C++ utilisée pour lire les fichiers JSON des niveaux.
+
+### Installation des dépendances
+Avant de commencer, mettre à jour la liste des paquets et le système:
+```bash
+sudo apt update
+sudo apt upgrade -y
+```
+
+Installer les outils nécessaires à la compilation:
+```bash
+sudo apt install build-essential make git -y
+```
+Cette commande installe notamment GCC, G++, Make ainsi que les outils de compilation associés.
+
+Installer la bibliothèque permettant de lire les fichiers JSON:
+```bash
+sudo apt install nlohmann-json3-dev -y
+```
+
+### Vérification du compilateur
+Le projet nécessite un compilateur compatible avec C++17 minimum.
+
+Pour vérifier la version de GCC:
+```bash
+g++ --version
+```
+
+Pour vérifier que le compilateur prend en charge C++17:
+```bash
+g++ -std=c++17 --version
+```
+
+Une fois ces dépendances installées, vous pouvez récupérer et compiler le projet.
+
 ## Installation
-Prérequis
-Un compilateur C++ (GCC, clang)
-Git
 
 Récupération du projet
 ```bash
 git clone https://github.com/Bubu1le/RPG_Dunjon.git
 ```
 
-Bibliothèque externe pour lire le fichier du niveau
-```bash
-sudo apt install nlohmann-json3-dev
-```
+
 Accédez ensuite au dossier :
 ```bash
 cd RPG_Dunjon
