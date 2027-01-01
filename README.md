@@ -1,13 +1,27 @@
 # Mini dungeon-RPG
 
+![C++](https://img.shields.io/badge/C++-17-blue?logo=cplusplus)
+![Platform](https://img.shields.io/badge/Platform-Linux-orange?logo=linux)
+![Build](https://img.shields.io/badge/Build-Make-green?logo=gnu)
+
 ## Présentation
 
-Mini dunjon est un mini jeu de rôle (RPG) développée en c++.
-Le joueur incarne un aventurier qui doit explorer un donjon rempli de dangers, combattre des montres et progresser.
-L'objectif est de survivre aux différents défis du donjonet d'atteindre la sortie.
+Mini dunjon est un mini jeu de rôle (RPG) développé en c++.
+Le joueur incarne un aventurier qui doit explorer un donjon rempli de dangers, combattre des monstres et progresser.
+L'objectif est de survivre aux différents défis du donjon et d'atteindre la sortie.
 
-Ce projet a été réalisé dans le bur de mettre en pratique les concepts de programmation orientée en c++.
+Ce projet a été réalisé dans le but de mettre en pratique les concepts de programmation orientée en c++.
 Tel que l'encapsulation, l'héritage, le polymorphisme, les templates et l'utilisation de la STL.
+
+## Concepts de programmation utilisés
+
+Ce projet met en pratique plusieurs concepts de programmation orientée objet en C++:
+
+- **Encapsulation**: protection des données des différentes classes.
+- **Héritage**: spécialisation des classes personnage et monstres.
+- **Polymorphisme**: utilisation des comportements spécifiques selon le type d'objet.
+- **Templates**: Création de composants génériques.
+- **STL**: utilisation des conteneurs et outils de la bibliothèque standard C++.
 
 ## Fonctionnalités
 
@@ -24,27 +38,33 @@ Le joueur doit progresser dans le donjon en affrontant les différents ennemis e
 
 ### Commandes
 
-Touche  Action
-z        Se déplacer vers le haut
-q        Se déplacer vers la gauche
-s        Se déplacer vers le bas
-d        Se déplacer vers la droite
-1-5      Utiliser les objets de l'inventaire
-x        Quitter le jeu
+| Touche | Action |
+|:---:|---|
+| `z` | Se déplacer vers le haut |
+| `q` | Se déplacer vers la gauche |
+| `s` | Se déplacer vers le bas |
+| `d` | Se déplacer vers la droite |
+| `1-5` | Utiliser les objets de l'inventaire |
+| `x` | Quitter le jeu |
 
 ## Technologies utilisées
 
-C++ - Langage principal
-Git - Gestion des versions
-Github - Hébergement du projet
-Visual Studio Code - Envrionnement de dévelloppement
+| Technologie | Utilisation |
+|---|---|
+| C++17 | Langage de programmation principal |
+| STL | Gestion des structures de données |
+| Make | Automatisation de la compilation |
+| Git | Gestion des versions |
+| GitHub | Hébergement du projet |
+| nlohmann-json | Lecture des fichiers JSON |
+| Visual Studio Code | Environnement de développement |
 
 ## Prérequis
-Pour compiler et exécuter le projet, il est nécessaire de disposer d'un environnement Linux (Ubuntu recommandée) à jour.
+Pour compiler et exécuter le projet, il est nécessaire de disposer d'un environnement Linux (Ubuntu recommandé) à jour.
 
 Les outils suivants sont nécessaires:
 - **Ubuntu**: système d'exploitation à jour.
-- **GGC** ou **Clang**: compilateur C++ compatible avec la norme c++17 minimum.
+- **GCC** ou **Clang**: compilateur C++ compatible avec la norme C++17 minimum.
 - **Make**: outil permettant d'automatiser la compilation du projet.
 - **Git**: outil de gestion de versions permettant de récupérer le projet.
 - **nlohmann-json**: bibliothèque C++ utilisée pour lire les fichiers JSON des niveaux.
@@ -108,6 +128,13 @@ make
 
 ## Architecture du projet
 
+Le projet est organisé en plusieurs dossiers afin de séparer les fichiers sources, les fichiers d'en-tête et les données du jeu.
+
+- **src/**: contient les fichiers sources `.cpp`.
+- **include/**: contient les fichiers d'en-tête `.hpp`.
+- **data/**: contient les fichiers de données utilisés pour définir les niveaux `.json`.
+- **Makefile**: permet d'automatiser la compilation du projet.
+
 ```text
 MiniDungeonRPG/
 │
@@ -144,7 +171,7 @@ MiniDungeonRPG/
 
 # Améliorations possibles
 - Affichage graphique
-- Compatiblité windows
+- Compatibilité windows
 - Nouveaux objets + héros
 - Nouveaux niveaux
 - Possibilité de choisir une difficulté
