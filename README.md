@@ -23,6 +23,7 @@ Différents types de personnage.
 Le joueur doit progresser dans le donjon en affrontant les différents ennemis et en utilisant les différentes ressources à sa disposition.
 
 ### Commandes
+
 Touche  Action
 z        Se déplacer vers le haut
 q        Se déplacer vers la gauche
@@ -32,6 +33,7 @@ d        Se déplacer vers la droite
 x        Quitter le jeu
 
 ## Technologies utilisées
+
 C++ - Langage principal
 Git - Gestion des versions
 Github - Hébergement du projet
@@ -41,11 +43,11 @@ Visual Studio Code - Envrionnement de dévelloppement
 Pour compiler et exécuter le projet, il est nécessaire de disposer d'un environnement Linux (Ubuntu recommandée) à jour.
 
 Les outils suivants sont nécessaires:
-- Ubuntu: système d'exploitation à jour.
-- GGC ou Clang: compilateur C++ compatible avec la norme c++17 minimum.
-- Make: outil permettant d'automatiser la compilation du projet.
-- Git: outil de gestion de versions permettant de récupérer le projet.
-- nlohmann-json: bibliothèque C++ utilisée pour lire les fichiers JSON des niveaux.
+- **Ubuntu**: système d'exploitation à jour.
+- **GGC** ou **Clang**: compilateur C++ compatible avec la norme c++17 minimum.
+- **Make**: outil permettant d'automatiser la compilation du projet.
+- **Git**: outil de gestion de versions permettant de récupérer le projet.
+- **nlohmann-json**: bibliothèque C++ utilisée pour lire les fichiers JSON des niveaux.
 
 ### Installation des dépendances
 Avant de commencer, mettre à jour la liste des paquets et le système:
@@ -66,7 +68,7 @@ sudo apt install nlohmann-json3-dev -y
 ```
 
 ### Vérification du compilateur
-Le projet nécessite un compilateur compatible avec C++17 minimum.
+Le projet nécessite un compilateur compatible avec **C++17 minimum**.
 
 Pour vérifier la version de GCC:
 ```bash
@@ -82,27 +84,28 @@ Une fois ces dépendances installées, vous pouvez récupérer et compiler le pr
 
 ## Installation
 
-Récupération du projet
+## Récupération du projet
 ```bash
 git clone https://github.com/Bubu1le/RPG_Dunjon.git
 ```
 
-
-Accédez ensuite au dossier :
+## Accédez ensuite au dossier :
 ```bash
 cd RPG_Dunjon
 ```
-Compilation
+
+## Compilation
 ```bash
 make
 ```
 
-Exécution
+## Exécution
 
-Sous Linux :
+**Sous Linux**:
 ```bash
 ./programme
 ```
+
 ## Architecture du projet
 
 ```text
