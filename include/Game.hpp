@@ -24,6 +24,13 @@
 #define CYAN    "\033[36m"
 #define WHITE   "\033[37m"
 
+const std::map<char, Direction> touches = {
+    {'z', Direction::Nord},
+    {'q', Direction::Ouest},
+    {'s', Direction::Sud},
+    {'d', Direction::Est}
+};
+
 enum class Etat {
     EnCours,
     Gagnee,
@@ -36,7 +43,7 @@ class Game {
         Etat etat() const;
         std::string deplacer(const Direction& d);
         void avancer(Position& p, const Direction& d);
-        void combattre(const Direction& d);
+        std::string combattre(const Direction& d);
         void jouer(int hauteur);
         void afficherCarte(Position& p) const;
     private:

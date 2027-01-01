@@ -7,6 +7,14 @@
         {
             "type": "gobelin",
             "position": {"x": 1, "y": 4}
+        },
+        {
+            "type": "skeleton",
+            "position":{"x": 3, "y": 5}
+        },
+        {
+            "type": "Dragon",
+            "position":{"x": 5, "y": 6}
         }
     ],
     "objets": [

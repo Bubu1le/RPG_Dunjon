@@ -43,10 +43,10 @@ void Game::avancer(Position& p, const Direction& d) {
     // Paramètre : p -> position du personnage, d -> sens du personnage
     switch(d) {
         case Direction::Nord:
-            p.ligne += 1;
+            p.ligne -= 1;
             break;
         case Direction::Sud:
-            p.ligne -= 1;
+            p.ligne += 1;
             break;
         case Direction::Ouest:
             p.colonne -= 1;
@@ -72,7 +72,6 @@ std::string Game::deplacer(const Direction& d) {
         case Tiletype::Wall:
             return "Le personnage ne peut pas avancer c'est un mur !";
         case Tiletype::Monster:
-            combattre(d);
             return "Le personnage fait face à un monstre il entame le combat !";
         case Tiletype::Object:
             donjon_.changer_valeur(position_, '.'); // Symbole ancienne position
@@ -88,7 +87,7 @@ std::string Game::deplacer(const Direction& d) {
     }
 }
 
-void Game::combattre(const Direction& d) {
+std::string Game::combattre(const Direction& d) {
     // 1- Récupérer le monstre
     // 2- Boucler tant que le monstre ou le héros est vivant
     // 3- Faire attaquer chaque entités
@@ -99,23 +98,23 @@ void Game::combattre(const Direction& d) {
     Position p = voisine(position_, d);
     monstre = donjon_.monstreEn(p);
     if(monstre == nullptr)
-        return;
+        return "Erreur : Aucun monstre trouver";
 
-    while(!heroes->is_alive() && monstre->is_alive()) {
+    while(heroes->is_alive() && monstre->is_alive()) {
         // Tour du héros
         amount = heroes->attack();
         monstre->take_damage(amount);
         if(!monstre->is_alive()) {
             donjon_.retirermonstre(p);
             monstre = nullptr;
-            break;
+            return "Le monstre est mort.";
         }
 
         // Tour du monstre
         amount = monstre->attack();
         heroes->take_damage(amount);
         if(!heroes->is_alive())
-            break;
+            return "Le héros est mort ! Dommage.";
     }
 }
 
@@ -140,24 +139,28 @@ void Game::jouer(int hauteur) {
         if(key == 'x')
             running = false;
         else {
-            message = deplacer(d);
+            // Vérification que la touche correspond à une direction
+            auto it = touches.find(key);
+            if(it != touches.end()) {
+                d = it->second;
+                Position next = voisine(position_, d);
+                if(donjon_.symboleEn(next) == Tiletype::Monster)
+                    message = combattre(d);
+                else
+                    message = deplacer(d);
+            }
             p.ligne = 3;
             p.colonne = 3;
             afficherMessage(message, hauteur);
             afficherCarte(p);
         }
+        p.ligne = hauteur - 1;
+        p.colonne = 4;
     }
     reactiverTerminal(original);
     std::cout << "\033[?25h";
     effacerConsole();
 }
-
-const std::map<char, Direction> touches = {
-    {'z', Direction::Nord},
-    {'q', Direction::Ouest},
-    {'s', Direction::Sud},
-    {'d', Direction::Est}
-};
 
 // #---------------------------------------------------------------------------------#
 // #        Fonction pour affichage en console                                       #
@@ -261,10 +264,10 @@ void zoneInstruction(Position& p, int largeur) {
     std::cout << "s : Avancer en bas" << RESET;
     p.ligne += 1;
     placerCurseur(p);
-    std::cout << "q : Avancer a droite" << RESET;
+    std::cout << "q : Avancer a gauche" << RESET;
     p.ligne += 1;
     placerCurseur(p);
-    std::cout << "d : Avancer a gauche" << RESET;
+    std::cout << "d : Avancer a droite" << RESET;
     p.ligne += 1;
     placerCurseur(p);
     std::cout << "x : Quitter" << RESET;

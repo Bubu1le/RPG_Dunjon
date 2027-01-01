@@ -112,7 +112,7 @@ bool Donjon::lireplan(const json& donnees) {
 std::unique_ptr<Monstre> fabriqueMonstre(const std::string& type) {
     if(type == "gobelin")
         return std::make_unique<Gobelin>();
-    else if(type == "skekelon")
+    else if(type == "skeleton")
         return std::make_unique<Skeleton>(7);
     else if(type == "Dragon")
         return std::make_unique<Dragon>();
