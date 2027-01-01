@@ -1,6 +1,10 @@
 #include "../include/Objet.hpp"
 #include "../include/Personnage.hpp"
 
+// #-----------------------------------------------------------------------------------------------#
+// #                    Potion de soin                                                             #
+// #-----------------------------------------------------------------------------------------------#
+
 std::string HealPotion::nom() const {
     return "Potion de soin";
 }

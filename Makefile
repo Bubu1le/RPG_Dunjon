@@ -23,6 +23,7 @@ OBJ = $(OBJ_DIR)/Personnage.o \
 	$(OBJ_DIR)/Position.o \
 	$(OBJ_DIR)/Donjon.o \
 	$(OBJ_DIR)/Game.o \
+	$(OBJ_DIR)/Affichage.o \
 	$(OBJ_DIR)/main.o
 
 #Régle principale
@@ -51,6 +52,9 @@ $(OBJ_DIR)/Donjon.o: $(SRC_DIR)/Donjon.cpp $(INC_DIR)/Donjon.hpp
 	$(CXX) $(CXXFLAGS) $(INC) -c $< -o $@
 
 $(OBJ_DIR)/Game.o: $(SRC_DIR)/Game.cpp $(INC_DIR)/Game.hpp
+	$(CXX) $(CXXFLAGS) $(INC) -c $< -o $@
+
+$(OBJ_DIR)/Affichage.o: $(SRC_DIR)/Affichage.cpp $(INC_DIR)/Affichage.hpp
 	$(CXX) $(CXXFLAGS) $(INC) -c $< -o $@
 
 $(OBJ_DIR)/main.o: $(SRC_DIR)/main.cpp

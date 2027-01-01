@@ -1,4 +1,5 @@
 #include "../include/Personnage.hpp"
+#include "../include/Affichage.hpp"
 #include "../include/Position.hpp"
 #include "../include/Donjon.hpp"
 #include "../include/Game.hpp"
@@ -8,14 +9,20 @@
 #include<string>
 #include<cassert>
 
-int main() {
+int main() {/*
+    int choix;
+    std::cout << "Choissiez votre affichage :" << std::endl;
+    std::cout << "1- Jouer dans le terminal" << std::endl;
+    std::cout << "2- Jouer avec affichage graphique" << std::endl;
+    std::cin >> choix;*/
     Game game("./data/level_01.json");
+    Affichage affichage;
 
     Position p{1, 1}, taille;
-    tailleTerminal(taille);
+    affichage.tailleTerminal(taille);
 
-    dessinerBoite(p, taille.ligne, taille.colonne);
-    zoneCarte(p, game);
-    game.jouer(taille.ligne);
+    affichage.dessinerBoite(p, taille.ligne, taille.colonne);
+    affichage.zoneCarte(p, game.donjon(), game.position());
+    game.jouerTerminal(taille.ligne);
     return EXIT_SUCCESS;
 }
