@@ -21,6 +21,14 @@
         {
             "type": "Heal",
             "position": {"x": 1, "y": 8}
+        },
+        {
+            "type": "Armor",
+            "position": {"x": 3, "y": 2}
+        },
+        {
+            "type": "Weapon",
+            "position": {"x": 5, "y": 1}
         }
     ],
     "plan": [

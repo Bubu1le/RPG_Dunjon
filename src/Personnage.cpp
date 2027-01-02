@@ -26,9 +26,19 @@ void Heros::soigner(int quantite) {
     vie.ajouter(quantite);
 }
 
-void Heros::utiliser(std::size_t i) {
+void Heros::equiperArme(int amount) {
+    atkBonus = amount;
+}
+
+void Heros::equiperArmure(int amount) {
+    armorBonus = amount;
+}
+
+std::string Heros::utiliser(std::size_t i) {
     auto objet = sac.supprimer(i);
+    std::string nom = objet->nom();
     objet->utiliser(*this);
+    return nom;
 }
 
 int Heros::BonusAtk() const {
@@ -112,5 +122,21 @@ void Magicien::take_damage(int amount) {
 }
 
 int Magicien::attack() const {
+    return atk + BonusAtk();
+}
+
+// #-----------------------------------------------------------------------------------------------#
+// #                    Méthode Valkyrie                                                           #
+// #-----------------------------------------------------------------------------------------------#
+
+Valkyrie::Valkyrie(int _armor, float _crit): Heros("Valkyrie", 110, 18), armor(_armor), crit(_crit) {}
+
+void Valkyrie::take_damage(int amount) {
+    vie.retirer(amount);
+    if(vie.est_vide())
+        alive = false;
+}
+
+int Valkyrie::attack() const {
     return atk + BonusAtk();
 }

@@ -57,9 +57,6 @@ std::string Game::deplacer(const Direction& d) {
             return "Le personnage ne peut pas avancer c'est un mur !";
         case Tiletype::MONSTER:
             return "Le personnage fait face à un monstre il entame le combat !";
-        case Tiletype::OBJECT:
-            position_ = next;
-            return "Le personnage vient de trouver un objet !";
         default:
             position_ = next; // Changement de positon
             return "Le personnage a avancé";
@@ -125,8 +122,8 @@ void Game::jouerTerminal(int hauteur, int largeur) {
             if(heroes->est_vide()) {
                 message = "L'inventaire est vide Impossible d'utiliser un objet.";
             } else {
-                heroes->utiliser(static_cast<std::size_t>(key - 49));
-                message = "Le héro à utiliser un objet !";
+                std::string nom = heroes->utiliser(static_cast<std::size_t>(key - 49));
+                message = "Le héro à utiliser un objet : " + nom;
                 affichage_.afficherInventaire(heroes->inventaire(), largeur);
             }
             affichage_.afficherMessage(message, hauteur);

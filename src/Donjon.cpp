@@ -121,7 +121,11 @@ std::unique_ptr<Monstre> fabriqueMonstre(const std::string& type) {
 
 std::unique_ptr<Objet> fabriqueObjet(const std::string& type) {
     if(type == "Heal")
-        return std::make_unique<HealPotion>();
+        return std::make_unique<HealPotion>(15);
+    else if(type == "Armor")
+        return std::make_unique<Armor>(7);
+    else if(type == "Weapon")
+        return std::make_unique<Weapon>(5);
     throw std::invalid_argument("Type d'objet inconnu" + type);
 }
 
@@ -136,6 +140,7 @@ Tiletype Donjon::symboleEn(const Position& p) const {
             return Tiletype::PATH;
         case '!':
         case '/':
+        case '[':
             return Tiletype::OBJECT;
         default:
             return Tiletype::MONSTER;
